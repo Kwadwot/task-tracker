@@ -1,6 +1,6 @@
 <!-- index.html -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="bg-color">
 
 <head>
     <meta charset="UTF-8">
@@ -10,14 +10,20 @@
     <title>Task Tracker</title>
 </head>
 
-<body>
+<body class="bg-color">
     <div class="container">
-        <h1>Task Tracker</h1>
+        <h1>
+            Task Tracker
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </h1>
         <form id="taskForm">
             <!-- Task form inputs go here -->
             <label for="taskName">Task name:</label><br>
             <input type="text" id="taskName" name="taskName"><br>
-            <label for="taskDescription">Description:</label><br>
+            <label for="taskDescription" class="top-padding">Description:</label><br>
             <textarea id="taskDescription" name="taskDescription"> </textarea><br><br>
             <label for="taskDeadline">Task deadline:</label><br>
             <input type="date" id="taskDeadline" name="taskDeadline"><br>

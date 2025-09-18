@@ -125,7 +125,7 @@ function render() {
                     <td>${task.name}</td>
                     <td>${task.description}</td>
                     <td>${task.deadline}</td>
-                    <td>${task.completed ? 'Completed' : 'Pending'}</td>
+                    <td class="status-${task.completed ? 'completed' : 'pending'}">${task.completed ? 'Completed' : 'Pending'}</td>
                     <td>
                         ${!task.completed ? `<button data-task-id="${task.id}" onclick="markTaskComplete(this)">Complete</button>` : ''}
                         <button data-task-id="${task.id}" onclick="removeTask(this)">Remove</button>

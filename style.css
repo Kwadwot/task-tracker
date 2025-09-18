@@ -2,7 +2,29 @@ body {
     font-family: 'Arial', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
+    /* background-color: rgb(51, 102, 153); */
+}
+
+h1 {
+    font-weight: 600;
+    color: rgba(51, 102, 153, 1.0);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h1 svg {
+    vertical-align: middle;
+    transition: color 0.3s ease;
+    flex-shrink: 0;
+}
+
+h1 svg:hover {
+    color: #009999; /* Darker green on hover */
+}
+
+.bg-color{
+    background-color: rgb(64, 128, 191);
 }
 
 .container {
@@ -14,16 +36,205 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
+.top-padding {
+    padding-top: 10px;
+}
+
+/* Form styling improvements */
 form {
     margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+/* Label styling */
+form label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+/* Input field styling */
+form input[type="text"], form input[type="date"],
+form textarea {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Textarea specific styling */
+form textarea {
+    width: 70%;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Focus states for input fields*/
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #4080bf;
+    box-shadow: 0 0 0 3px rgba(64, 128, 191, 0.1);
+}
+
+/* Button styling improvements */
+button[type="submit"] {
+    padding: 8px 16px;
+    background-color: #4080bf;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button[type="submit"]:hover {
+    background-color: #2d5986;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* General table stlying */
+#taskTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Table header styling */
+#taskTable thead {
+    background-color: #4080bf;
+    color: white;
+}
+
+#taskTable th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+#taskTable tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    /* chech this */
+    transition: background-color 0.2s ease; 
+}
+
+#taskTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#taskTable tbody tr:last-child {
+    /* Remove bottom border for the last row */
+    border-bottom: none;
+}
+
+#taskTable td {
+    padding: 8px;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+/* Status column styling */
+#taskTable td:nth-child(4) {
+    font-weight: 600;
+    text-align: center;
+    padding: 8px;
+}
+
+.status-completed {
+    color: #28a745;
+    /* background-color: #d4edda; */
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    color: #ffc107;
+    /* background-color: #fff3cd; */
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Action buttons container */
+#taskTable td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Button styling */
+#taskTable button {
+    padding: 6px 12px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Complete button */
+#taskTable button[onclick*="markTaskComplete"] {
+    background-color: #00b386;
+    color: white;
+}
+
+#taskTable button[onclick*="markTaskComplete"]:hover {
+    background-color: #008060;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+/* Remove button */
+#taskTable button[onclick*="removeTask"] {
+    background-color: #ff0045;
+    color: white;
+}
+
+#taskTable button[onclick*="removeTask"]:hover {
+    background-color: #b30030;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(220, 53, 95, 0.3);
+}
+
+#taskTable button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .completed {
     text-decoration: line-through;
-    opacity: 0.6;
-    background-color: #f0f0f0;
+    opacity: 0.7;
+    background-color: #f8f9fa;
 }
 
-.completed td {
-    color: #888;
-}
+/* .completed td {
+    color: #6c757d;
+} */
